@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RateGuessr - Угадай рейтинг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <span class="star">★</span> RateGuessr
+            </div>
+            <div id="user-info" class="hidden">
+                <span id="player-name-display">Player</span>
+                <span class="divider">|</span>
+                <span id="score-display">Очки: 0</span>
+            </div>
+        </header>
+        <section id="screen-login" class="screen active">
+            <div class="card glass-card">
+                <h1>Добро пожаловать!</h1>
+                <p>Введите ваш никнейм, чтобы начать игру:</p>
+                <input type="text" id="username-input" placeholder="Ваш ник..." autocomplete="off">
+                <button id="start-btn" class="btn-primary">НАЧАТЬ ИГРУ</button>
+            </div>
+        </section>
+        <section id="screen-game" class="screen hidden">
+            <div class="card glass-card game-card">
+                <h2 id="movie-title">Название фильма</h2>
+                <p id="movie-desc" class="movie-description">Описание фильма...</p>
+
+                <div class="game-controls">
+                    <label>Какой рейтинг на КиноПоиске?</label>
+                    <input type="number" id="rating-input" placeholder="0.0" step="0.1" min="0" max="10">
+                    <button id="check-btn" class="btn-primary">ПРОВЕРИТЬ</button>
+                </div>
+            </div>
+        </section>
+        <section id="screen-result" class="screen hidden">
+            <div class="card glass-card result-card">
+                <div class="result-details">
+                    <div class="result-row">
+                        <span>Ваш ответ:</span>
+                        <span id="user-answer" class="highlight">0.0</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Реальность:</span>
+                        <span id="real-rating" class="highlight">0.0</span>
+                    </div>
+
+                    <div class="diff-box">
+                        Разница: <span id="diff-value">0.0</span> (<span id="diff-text">Отлично!</span>)
+                    </div>
+
+                    <div class="points-gained">+<span id="points-added">0</span> очков</div>
+                </div>
+
+                <button id="next-round-btn" class="btn-primary">СЛЕДУЮЩИЙ РАУНД ></button>
+            </div>
+        </section>
+        <section id="screen-gameover" class="screen hidden">
+            <div class="card glass-card gameover-card">
+                <h1 class="danger-text">ИГРА ОКОНЧЕНА</h1>
+                <h2>ВАШ РЕЗУЛЬТАТ: <span id="final-score">0</span> ОЧКОВ</h2>
+
+                <div class="leaderboard-container">
+                    <h3>ТАБЛИЦА ЛИДЕРОВ</h3>
+                    <div class="leaderboard-header">
+                        <span>МЕСТО</span>
+                        <span>НИКНЕЙМ</span>
+                        <span>ОЧКИ</span>
+                    </div>
+                    <ul id="leaderboard-list">
+                    </ul>
+                </div>
+
+                <button id="restart-btn" class="btn-primary">НАЧАТЬ ЗАНОВО</button>
+            </div>
+        </section>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
